@@ -1,10 +1,12 @@
-# AI Engineering Toolkit — v0.5.0 (release candidate)
+# AI Engineering Toolkit — v0.6.1 (release candidate)
 
 **Better engineering. Less context. More value per token.**
 
 A reusable library for Codex and Claude Code, with optional SolidCraft CAD integration, covering software, embedded systems, controls, measurement, mechanical design and technical research. Keep this toolkit outside normal project context. Use individual prompts only when needed.
 
 **Start here:** [Quick start](QUICKSTART.md) · [Startup prompts](prompts/start-here/README.md) · [Benchmarks](BENCHMARKS.md) · [Compatibility](COMPATIBILITY.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+Optional: [Adaptive workflows and profiles](core/profiles/README.md) · [Offline routing adviser](scripts/ROUTING.md). No runtime model switching.
 
 ## Install once
 - Codex: merge `integrations/codex/AGENTS.md` into `~/.codex/AGENTS.md` (or the configured Codex home).
@@ -62,13 +64,13 @@ Additional references (checked November 2026): https://developers.openai.com/cod
 
 ## Development and validation
 
-Normal use needs no Python dependencies. Maintainers can run offline checks after installing development-only dependencies:
+Normal toolkit use needs no Python dependencies. For development, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the repository root. The lockfile supplies the development dependencies for the local `.venv`.
 
 ```sh
-python -m pip install -r requirements-dev.txt
-python -B scripts/render_integrations.py --check
-python -B scripts/validate.py
-python -B -m unittest discover -s tests -v
+uv sync --group dev
+uv run --no-sync python -B scripts/render_integrations.py --check
+uv run --no-sync python -B scripts/validate.py
+uv run --no-sync python -B -m pytest tests -v
 ```
 
-[Contributing](CONTRIBUTING.md) describes validation and evidence requirements. CI checks these commands on Linux and Windows; live AI clients are not called.
+On Windows, [validate.bat](validate.bat) syncs the development environment and runs the validator and tests. [Contributing](CONTRIBUTING.md) describes the full checks, including the adapter drift check. CI runs those checks on Linux and Windows without calling live AI clients.

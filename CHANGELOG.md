@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.1 — release candidate
+
+- Consolidated development dependencies in `pyproject.toml` and added a uv lockfile. Normal toolkit use remains dependency-free.
+- Migrated maintainer regression tests to pytest and updated Linux and Windows CI to use the locked development environment.
+- Updated the Windows validation script to run unattended and return the failing command's exit code.
+
+## 0.6.0 — release candidate
+
+- Added four opt-in workflow profiles and provider-neutral model routing, escalation, delegation, context and verification policies.
+- Added a dependency-free offline routing adviser and focused regression tests. No automatic model switching or permission changes.
+- Added adaptive task entry point, native capability guidance and practical engineering examples. Live client and cost validation remain open.
+
 ## 0.5.0 — release candidate
 
 - Replaced numbered directories with semantic modules; migrated references, tests and benchmarks.

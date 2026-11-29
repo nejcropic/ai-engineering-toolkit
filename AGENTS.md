@@ -5,6 +5,6 @@
 - Keep matching prompt and skill workflows consistent, without increasing permanent context.
 - Validate client-specific claims against current official docs. Distinguish static checks, live discovery, and measured outcomes; never invent compatibility or savings.
 - Keep benchmark fixtures deterministic, evaluation independent and scope checks intact. Do not expose evaluator or reference patches to benchmark agents.
-- Run `python -B scripts/render_integrations.py --check`, `python -B scripts/validate.py` and `python -B -m unittest discover -s tests -v` (dev dependencies in requirements-dev.txt). Run targeted tests first when appropriate.
+- Run `uv sync --group dev`, then run the adapter drift check, validator and pytest suite with the commands in [CONTRIBUTING.md](CONTRIBUTING.md). Run targeted tests first when appropriate.
 - Do not install components globally, change permissions, run hardware, push or publish without authorization.
 - Update affected documentation and changelog. Report test evidence and limitations concisely.

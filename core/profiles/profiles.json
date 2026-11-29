@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "minimal": {"routine_tier": "fast", "complex_tier": "balanced", "max_workers": 0, "context_target_pct": 30, "checkpoint_attempts": 1},
+    "economy": {"routine_tier": "fast", "complex_tier": "balanced", "max_workers": 1, "context_target_pct": 40, "checkpoint_attempts": 2},
+    "balanced": {"routine_tier": "fast", "complex_tier": "balanced", "max_workers": 2, "context_target_pct": 50, "checkpoint_attempts": 2},
+    "quality": {"routine_tier": "balanced", "complex_tier": "strong", "max_workers": 2, "context_target_pct": 60, "checkpoint_attempts": 2}
+  }
+}

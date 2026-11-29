@@ -2,6 +2,8 @@
 
 Use this toolkit with Codex or Claude Code. For SolidCraft CAD, use the separate [SolidCraft setup](integrations/solidcraft/README.md) and [CAD startup prompt](prompts/start-here/START_SOLIDCRAFT_PROJECT.md); do not install coding-agent files into the CAD app. No installer, plugins, dependencies or account changes are required. The examples assume a local checkout or extracted ZIP.
 
+For optional task-level workflow selection, see [profiles](core/profiles/README.md) and the [adaptive task prompt](prompts/start-here/START_ADAPTIVE_TASK.md). Do not load the entire toolkit.
+
 ## 1. Install global instructions (once)
 
 Choose your client:

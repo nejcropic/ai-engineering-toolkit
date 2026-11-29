@@ -4,6 +4,6 @@
 
 - [Policies](policies/README.md): provider-neutral decision guidance.
 - [Workflows](workflows/README.md): select the existing task prompts and skills on demand.
-- [Profiles](profiles/README.md): reserved design boundary for the next release; no runtime profile manager yet.
+- [Profiles](profiles/README.md): four opt-in workflow profiles and advisory defaults.
 
 Native configuration lives in [integrations](../integrations/README.md).
