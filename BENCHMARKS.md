@@ -44,7 +44,7 @@ Primary metrics:
 
 - Acceptance rate = accepted runs / all attempted runs, including timeouts and failures.
 - Total usage per accepted task = sum of complete usage across attempted runs / number of accepted runs in that same measured cohort (including failed attempts in the numerator). If any attempts lack complete usage, report the cohort coverage and treat the metric as incomplete; do not present it as an all-run result. Undefined when there are zero accepted runs.
-- Cost per accepted task uses the same formula with actual cost, in a common currency, if available. Subscription-only users can report native quota usage per accepted task instead, when comparable.
+- Cost per accepted task uses the same formula with actual cost in a common currency. For native quota usage per accepted task, record `quota_unit` and `quota_window` for every attempt. Use the same quota unit and accounting window for each cohort and across any cohorts compared.
 - Median and range of elapsed time, usage, and rework; report both accepted-only and all-attempt distributions where relevant. Show results per task before pooling so easy tasks do not dominate.
 - Relative savings = 100 × (1 − candidate / baseline), using comparable metrics and a positive baseline. Negative savings mean increased usage. Report acceptance rates alongside any savings.
 

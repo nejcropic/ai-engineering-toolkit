@@ -1,5 +1,7 @@
 # v0.8 evidence report
 
+For follow-up evidence from an authenticated standalone CLI session and the real-world project audit, see [Windows and real-world validation](REAL_WORLD_VALIDATION.md).
+
 Run on 2026-11-29 against toolkit commit `c5f29d3119a1a415e506d1408429c520a79d4d8d`, with the v0.7.0 packages on Windows NT `10.0.26300.0`. Each CLI smoke used a fresh disposable `CODEX_HOME`, a scratch marketplace copy and an empty working directory.
 
 | Client | Step | Observed result |

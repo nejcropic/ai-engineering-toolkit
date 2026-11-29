@@ -1,6 +1,6 @@
 # Compatibility
 
-Static validation checks repository structure. The v0.8 checks exercised native plugin lifecycle and context discovery in the standalone Codex CLI and the binaries bundled with Desktop and VS Code. Authenticated model turns, host UI lifecycle, Claude Code and SolidCraft behavior remain unverified. [Evidence report](benchmarks/EVIDENCE.md)
+Static validation checks repository structure. The v0.8 checks exercised native plugin lifecycle and context discovery in the standalone Codex CLI and the binaries bundled with Desktop and VS Code. A follow-up authenticated CLI turn read and used a skill from each AET bundle. Desktop host UI lifecycle, Claude Code and SolidCraft behavior remain unverified. The current OpenAI plugin guide lists the CLI and Desktop as supported Codex plugin surfaces. [Initial evidence](benchmarks/EVIDENCE.md) · [Real-world validation](benchmarks/REAL_WORLD_VALIDATION.md) · [OpenAI plugin guide](https://learn.chatgpt.com/docs/plugins)
 
 | Component | Configuration | Static check | Live client/version |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Static validation checks repository structure. The v0.8 checks exercised native 
 | SolidCraft Assistant | Custom instruction text (4000-character cap), native skills via app tools | Required files, text length | Not tested |
 | SolidCraft external MCP | Native client MCP setup; optional CAD skill | Links and skill frontmatter; MCP connection not tested | Not tested |
 | Claude Code plugin | `.claude-plugin/plugin.json` and repository marketplace; skills only | Generated package consistency; not vendor parser validation | Not tested |
-| Codex plugin | Portable `plugin.json`, `.codex-plugin/plugin.json` compatibility fallback and `.agents/plugins/marketplace.json`; skills only | Generated package consistency | CLIs `0.172.0` and `0.171.0-alpha.13.2` passed local catalog, install, context discovery, both local updates and uninstall. Authenticated invocation is open. |
+| Codex plugin | Portable `plugin.json`, `.codex-plugin/plugin.json` compatibility fallback and `.agents/plugins/marketplace.json`; skills only | Generated package consistency | CLIs `0.172.0` and `0.171.0-alpha.13.2` passed local catalog, install, context discovery, both local updates and uninstall. Standalone CLI `0.172.0` passed explicit authenticated skill use from both bundles. |
 | Manual component manager | Python 3.11+; explicit destination and opt-in apply | Filesystem regression tests; native discovery not covered | Not tested in client |
 | Benchmark evaluator | Python 3.11+; stdlib only | Regression tests in CI | Not an AI client |
 

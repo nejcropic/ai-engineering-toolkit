@@ -52,17 +52,17 @@ See [repository architecture](docs/ARCHITECTURE.md) and [migration from 0.4.x](d
 | `prompts/start-here/` | Ready-to-use entry points | Fill placeholders and paste |
 | `integrations/solidcraft/` | Optional CAD integration and manual benchmark | Follow [SolidCraft setup](integrations/solidcraft/README.md) only if needed |
 
-Start with global rules and one project setup prompt. Add optional agents and skills only for recurring needs; their discovery metadata and execution still have costs. See each directory README for installation, scope and caveats. The toolkit contains no credentials, executable hooks, install scripts or mandatory external services.
+For an existing project with adequate instructions, start with its current setup. Add selected skills or agents for recurring needs. The toolkit ships an optional manual component manager and has no executable plugin hooks or mandatory external services.
 
 ## Public repository
 
-Keep this toolkit in its own Git repository. Users can install native plugins from the repository marketplace, or clone/download it and install selected files manually. `CONTRIBUTING.md` describes maintenance expectations. The toolkit is released under the [MIT License](LICENSE). Model availability and client discovery vary. See the [compatibility matrix](COMPATIBILITY.md) for static validation scope and the live-test procedure. Native client discovery and model access are not verified. No token-savings guarantees.
+Keep this toolkit in its own Git repository. Users can install native plugins from the repository marketplace, or clone/download it and install selected files manually. `CONTRIBUTING.md` describes maintenance expectations. The toolkit is released under the [MIT License](LICENSE). See the [compatibility matrix](COMPATIBILITY.md) for version-specific discovery evidence, account-dependent model availability and the live-test procedure.
 
 Additional references (checked November 2026): https://developers.openai.com/codex/subagents ; https://developers.openai.com/codex/skills ; https://code.claude.com/docs/en/skills ; https://code.claude.com/docs/en/settings
 
 ## Benchmarking
 
-[Reproducible protocol](BENCHMARKS.md) and [reference workload](benchmarks/README.md): six fixed tasks (three small and three multi-file), independent Python acceptance evaluator and a CSV results template. No live AI benchmark results yet. Native plugin distribution and an optional manual component manager are available; live benchmarks remain deferred.
+The [benchmark protocol](BENCHMARKS.md) and [reference workload](benchmarks/README.md) provide six fixed tasks, an independent Python evaluator and a CSV results template. The [Windows validation report](benchmarks/REAL_WORLD_VALIDATION.md) records the first live A/B/C pilot. It covers one task and one run per condition.
 
 ## Development and validation
 

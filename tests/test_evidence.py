@@ -98,3 +98,38 @@ def test_analysis_compares_regressions_only_on_matched_attempts(tmp_path):
         "first_input_token_delta": {"covered": 2, "median": "20", "min": "20", "max": "20"},
     }
     assert candidate["retry_calls"]["median"] == "1"
+
+
+@pytest.mark.parametrize("windows,covered,window,per_accepted", [
+    (None, 0, None, None),
+    (("5h", ""), 1, "5h", None),
+    (("5h", "7d"), 2, None, None),
+    (("5h", "5h"), 2, "5h", "30"),
+])
+def test_quota_aggregation_requires_a_common_window(tmp_path, windows, covered, window, per_accepted):
+    plan = tmp_path / "plan.csv"
+    plan.write_text(
+        "run_id,task_id,config_id,repeat\nbug-A-1,bug,A,1\nbug-A-2,bug,A,2\n",
+        encoding="utf-8",
+    )
+    results = tmp_path / "results.csv"
+    with results.open("w", encoding="utf-8", newline="") as output:
+        writer = csv.writer(output)
+        columns = ["run_id", "task_id", "config_id", "repeat", "accepted", "status",
+                   "quota_usage", "quota_unit", "quota_coverage"]
+        rows = [
+            ["bug-A-1", "bug", "A", 1, "yes", "completed", 10, "percent", "complete"],
+            ["bug-A-2", "bug", "A", 2, "no", "timeout", 20, "percent", "complete"],
+        ]
+        if windows is not None:
+            columns.append("quota_window")
+            for row, value in zip(rows, windows):
+                row.append(value)
+        writer.writerow(columns)
+        writer.writerows(rows)
+    report = cli("summarize", str(plan), str(results))
+    assert report.returncode == 0, report.stderr
+    quota = json.loads(report.stdout)[0]["quota"]
+    assert quota["per_accepted"] == per_accepted
+    assert quota["covered"] == covered
+    assert quota["window"] == window

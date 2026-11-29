@@ -89,25 +89,32 @@ def matched_comparison(rows, reference):
     }
 
 
-def per_accepted(rows, count, field, coverage, unit=None):
+def per_accepted(rows, count, field, coverage, unit=None, *, window=None):
     measured = []
     units = set()
+    windows = set()
     for row in rows:
         value = number(row, field)
         if value is None or row.get(coverage) != "complete":
             continue
-        if unit:
-            label = row.get(unit)
-            if not label:
-                continue
+        label = row.get(unit)
+        window_label = row.get(window)
+        if (unit and not label) or (window and not window_label):
+            continue
+        if label:
             units.add(label)
+        if window_label:
+            windows.add(window_label)
         measured.append(value)
-    complete = len(measured) == len(rows) and len(units) <= 1
-    return {
+    complete = len(measured) == len(rows) and len(units) <= 1 and len(windows) <= 1
+    result = {
         "covered": len(measured),
         "unit": next(iter(units)) if len(units) == 1 else None,
         "per_accepted": sum(measured) / count if count and complete else None,
     }
+    if window:
+        result["window"] = next(iter(windows)) if len(windows) == 1 else None
+    return result
 
 
 def summarize(plan_path, results_path):
@@ -160,7 +167,9 @@ def summarize(plan_path, results_path):
             "retry_calls": distribution(rows, "retry_calls"),
             "total_tokens": per_accepted(rows, len(accepted), "total_tokens", "usage_coverage"),
             "cost": per_accepted(rows, len(accepted), "cost", "cost_coverage", "currency"),
-            "quota": per_accepted(rows, len(accepted), "quota_usage", "quota_coverage", "quota_unit"),
+            "quota": per_accepted(
+                rows, len(accepted), "quota_usage", "quota_coverage", "quota_unit", window="quota_window",
+            ),
             **{f"matched_against_{ref}": matched_comparison(rows, attempts[task, ref]) for ref in references},
         }
 
