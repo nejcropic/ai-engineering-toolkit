@@ -1,4 +1,4 @@
-# Native plugins (v0.7)
+# Native plugins (v0.8)
 
 Plugin installation is the convenient distribution option; the portable toolkit and manual integration remain supported. Install **aet** for core workflows. Add **aet-engineering** only for recurring performance, refactoring, hardware or CAD tasks. The two bundles have disjoint skill names. Neither automatically installs global instructions, agents, hooks, MCP servers or permission changes. Native discovery and model entitlement must be verified in your client.
 

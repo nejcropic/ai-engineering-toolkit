@@ -1,6 +1,6 @@
 {
   "name": "aet",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Core engineering workflows: onboarding, adaptive task routing, debugging, review, audit and handoff.",
   "skills": "./skills/"
 }

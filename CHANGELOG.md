@@ -1,11 +1,12 @@
 # Changelog
 
-## 0.8 — evidence in progress
+## 0.8.0 — release candidate
 
 - Recorded native local plugin discovery, install, skill context discovery, updates and uninstall for both bundles in the standalone Codex CLI and the Windows Desktop and VS Code bundled binaries. Documented unexecuted authenticated invocation, host UI checks and live comparisons.
 - Added the four-condition reference protocol, deterministic trial scheduling and offline reporting with separate coverage for actual usage, cost and quota. Preserved all six fixed prompts, fixtures and independent acceptance checks.
 - Verified explicit invocation of both local Codex bundles in an authenticated Windows CLI session. Recorded a read-only drone project integration and one isolated, independently accepted A/B/C benchmark block.
 - Fixed subscription quota aggregation across mismatched accounting windows. Existing result CSVs remain readable. Clarified the Windows CLI shim, skill namespaces and supported plugin surfaces.
+- Set the toolkit and both native plugin bundles to version 0.8.0.
 
 ## 0.7.0 — release candidate
 

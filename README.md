@@ -1,4 +1,4 @@
-# AI Engineering Toolkit — v0.7.0 (release candidate)
+# AI Engineering Toolkit — v0.8.0 (release candidate)
 
 **Better engineering. Less context. More value per token.**
 
