@@ -2,7 +2,7 @@ import shutil
 
 import pytest
 
-from scripts.validate import ROOT, definition, frontmatter, link_errors, solidcraft_instruction_errors, validate
+from scripts.validate import ROOT, definition, frontmatter, link_errors, markdown_files, solidcraft_instruction_errors, validate
 
 
 def test_repository_passes():
@@ -42,6 +42,16 @@ def test_out_of_tree_link(tmp_path):
     path = tmp_path / "source.md"
     path.write_text("[outside](../)", encoding="utf-8")
     assert len(list(link_errors(path, tmp_path))) == 1
+
+
+def test_markdown_discovery_prunes_ignored_directories_at_every_depth(tmp_path):
+    ignored = (".pytest-tmp", ".pytest_cache", ".venv", ".git", "__pycache__")
+    for name in ignored:
+        path = tmp_path / "nested" / name / "deeper" / "broken.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("[broken](missing.md)", encoding="utf-8")
+
+    assert list(markdown_files(tmp_path)) == []
 
 
 def test_duplicate_yaml_key(tmp_path):

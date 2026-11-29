@@ -1,4 +1,5 @@
 """Offline static checks for the toolkit; does not invoke AI clients."""
+import os
 import re
 import sys
 import tomllib
@@ -46,6 +47,7 @@ REQUIRED += ("benchmarks/multifile/test_smoke.py", "scripts/validate.py", "tests
 ROLES = {"architect", "explorer", "implementer", "reviewer", "tester"}
 SKILLS = {"cad-design", "code-review", "debugging", "handoff", "hardware-debugging", "performance", "project-onboarding", "refactoring"}
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+IGNORED_DIRECTORIES = {".pytest-tmp", ".pytest_cache", ".venv", ".git", "__pycache__"}
 
 
 class UniqueKeyLoader(yaml.SafeLoader):
@@ -116,6 +118,12 @@ def link_errors(path, root):
             yield f"broken or out-of-tree local link: {target}"
 
 
+def markdown_files(root):
+    for current, directories, files in os.walk(root):
+        directories[:] = [name for name in directories if name not in IGNORED_DIRECTORIES]
+        yield from (Path(current) / name for name in files if name.endswith(".md"))
+
+
 def solidcraft_instruction_errors(path):
     if not path.is_file():
         return []  # Required-file validation reports this separately.
@@ -130,9 +138,7 @@ def validate(root=ROOT):
     for item in REQUIRED:
         if not (root / item).is_file():
             errors.append(f"missing required file: {item}")
-    for file in sorted(root.rglob("*.md")):
-        if ".git" in file.relative_to(root).parts:
-            continue
+    for file in sorted(markdown_files(root)):
         errors.extend(f"{file.relative_to(root)}: {error}" for error in link_errors(file, root))
     for platform, ext in (("codex", "toml"), ("claude-code", "md")):
         seen = set()

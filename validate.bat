@@ -17,6 +17,8 @@ uv sync --group dev
 set "EXIT_CODE=%ERRORLEVEL%"
 if not "%EXIT_CODE%"=="0" goto :finish
 
+rmdir /s /q .pytest-tmp
+
 echo.
 echo [2/3] Validating toolkit...
 uv run --no-sync python -B scripts/validate.py
