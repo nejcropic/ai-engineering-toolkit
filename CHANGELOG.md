@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8 — evidence in progress
+
+- Recorded native local plugin discovery, install, skill context discovery, updates and uninstall for both bundles in the standalone Codex CLI and the Windows Desktop and VS Code bundled binaries. Documented unexecuted authenticated invocation, host UI checks and live comparisons.
+- Added the four-condition reference protocol, deterministic trial scheduling and offline reporting with separate coverage for actual usage, cost and quota. Preserved all six fixed prompts, fixtures and independent acceptance checks.
+
 ## 0.7.0 — release candidate
 
 - Added opt-in native Claude Code and Codex marketplaces and two disjoint plugin bundles generated from canonical skills.

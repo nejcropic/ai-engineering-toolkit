@@ -1,6 +1,6 @@
 # Compatibility
 
-Static validation checks the repository's definition structure; it does not establish native client parsing, discovery, permission enforcement, model entitlement or model selection. No live Codex, Claude Code or SolidCraft session has been verified for this release candidate.
+Static validation checks repository structure. The v0.8 checks exercised native plugin lifecycle and context discovery in the standalone Codex CLI and the binaries bundled with Desktop and VS Code. Authenticated model turns, host UI lifecycle, Claude Code and SolidCraft behavior remain unverified. [Evidence report](benchmarks/EVIDENCE.md)
 
 | Component | Configuration | Static check | Live client/version |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Static validation checks the repository's definition structure; it does not esta
 | SolidCraft Assistant | Custom instruction text (4000-character cap), native skills via app tools | Required files, text length | Not tested |
 | SolidCraft external MCP | Native client MCP setup; optional CAD skill | Links and skill frontmatter; MCP connection not tested | Not tested |
 | Claude Code plugin | `.claude-plugin/plugin.json` and repository marketplace; skills only | Generated package consistency; not vendor parser validation | Not tested |
-| Codex plugin | Portable `plugin.json`, `.codex-plugin/plugin.json` compatibility fallback and `.agents/plugins/marketplace.json`; skills only | Generated package consistency; not vendor parser validation | Not tested |
+| Codex plugin | Portable `plugin.json`, `.codex-plugin/plugin.json` compatibility fallback and `.agents/plugins/marketplace.json`; skills only | Generated package consistency | CLIs `0.172.0` and `0.171.0-alpha.13.2` passed local catalog, install, context discovery, both local updates and uninstall. Authenticated invocation is open. |
 | Manual component manager | Python 3.11+; explicit destination and opt-in apply | Filesystem regression tests; native discovery not covered | Not tested in client |
 | Benchmark evaluator | Python 3.11+; stdlib only | Regression tests in CI | Not an AI client |
 
@@ -41,6 +41,8 @@ Official documentation: [Codex instructions](https://developers.openai.com/codex
 ## v0.7 plugin smoke tests
 
 Follow the [native plugin instructions](plugins/README.md). In a disposable project and clean client profile where practical, verify catalog discovery, installation, exact skill invocation, an explicit adaptive profile, read-only audit behavior, advanced bundle opt-in, absence of duplicate manual skills, update and uninstall. Verify global/project instructions and selected agents are independent from plugin installation. Record the actual version, model, discovered components and evidence for each step. Do not infer savings from static manifests. Run [benchmarks](BENCHMARKS.md) separately.
+
+For Codex CLI releases that expose `codex plugin add`, `list` and `remove`, use those to check package state. If the build exposes `codex debug prompt-input`, inspect a harmless prompt before install, after core install, after advanced opt-in and after uninstall. Treat it as context discovery. For a live invocation in a fresh authenticated session, attach or select the exact discovered skill on a synthetic task and retain client-visible evidence of skill loading, requested and used model/effort, and workflow execution. Record unavailable fields. For an update, verify the installed version or cached content changed using a disposable marketplace with two known revisions. Use `marketplace upgrade` for a Git-backed source. [OpenAI CLI reference](https://developers.openai.com/codex/cli/reference)
 
 ## v0.5 adapter metadata
 

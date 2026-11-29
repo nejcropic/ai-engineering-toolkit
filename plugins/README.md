@@ -26,7 +26,9 @@ codex plugin marketplace list
 
 In the Codex/ChatGPT desktop app, open Plugins, select AI Engineering Toolkit (marketplace `aet-toolkit`), and install `aet`. Add `aet-engineering` only when useful. Restart/refresh as documented by your client. A local checkout can be registered with `codex plugin marketplace add /absolute/path/to/ai-engineering-toolkit` instead. Do not register both sources under the same name. Repository-local discovery may also expose the catalog while the toolkit repo is open.
 
-Use `$aet-debugging`, `$aet-project-onboarding`, or select the discovered skill in the client. Names may be qualified by the host; verify the exact invocation in the skill picker. Use `codex plugin marketplace upgrade aet-toolkit` to refresh a tracked catalog, then update the installed plugin through the host; use the host plugin manager to disable/uninstall. Removing a marketplace (`codex plugin marketplace remove aet-toolkit`) is not a substitute for uninstalling a plugin. Do not assume a CLI-only client can install every catalog plugin; use the manual integration if the plugin manager is unavailable.
+CLI builds that expose `codex plugin add` can install `aet@aet-toolkit` and optionally `aet-engineering@aet-toolkit`. Use `codex plugin list --marketplace aet-toolkit` to inspect their state and `codex plugin remove <name>@aet-toolkit` to uninstall. Check your build's help and the [tested CLI version](../benchmarks/EVIDENCE.md). [OpenAI CLI reference](https://developers.openai.com/codex/cli/reference)
+
+Use `$aet-debugging`, `$aet-project-onboarding`, or select the discovered skill in the client. Names may be qualified by the host. Verify the exact invocation in the skill picker. Use `codex plugin marketplace upgrade aet-toolkit` to refresh a Git-backed catalog, then update the installed plugin through the host. On the CLI build in the evidence report, running `codex plugin add` again against a local directory catalog picked up a newer package version. Uninstall each plugin before removing its catalog with `codex plugin marketplace remove aet-toolkit`. Use the manual integration if your client offers no plugin manager.
 
 ## What to use
 

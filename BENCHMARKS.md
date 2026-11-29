@@ -2,6 +2,8 @@
 
 For CAD workflows, see the optional [SolidCraft manual benchmark](integrations/solidcraft/BENCHMARK.md). It is separate from the Python acceptance evaluator.
 
+The v0.8 reference experiment specifies the manual and native plugin conditions for the [six fixed tasks](benchmarks/TASKS.md). See the [trial protocol and raw data format](benchmarks/README.md#v08-reference-comparison) and the [evidence report](benchmarks/EVIDENCE.md) for observed results and open checks. The configurations below are a general example for experiments outside the v0.8 comparison.
+
 ## Objective
 
 Measure verified task outcomes per unit of usage, not prompt length alone. This is a protocol and a small runnable reference workload, not evidence that this toolkit already saves tokens. No live model results are supplied.
