@@ -1,0 +1,7 @@
+# Verification and stopping rules
+
+Routine: targeted tests or a reproducible check of the changed behavior and a diff review. Complex: regression coverage, relevant integration checks and explicit assumptions. High risk: independent review/evidence plus domain-appropriate tests, failure modes and authorization before real-world effects. For hardware and CAD, use simulation, mock hardware, disposable design or offline numerical checks first; do not assume software tests prove physical safety.
+
+Preserve API and behavior outside scope unless approved. Prefer root-cause fixes; do not hide failures by weakening tests or deleting safeguards. Record commands, actual outputs or failure summaries, and checks not run. Never report a passing check based on intent alone. If a test cannot run, report why and use an alternative only if it verifies the same acceptance condition. Stop when the acceptance criteria and appropriate verification are met; do not refactor or optimize unrelated code. If a required check cannot be completed, label the result incomplete and do not claim a verified release.
+
+Avoid unnecessary architecture layers, abstractions, plans, handoffs, agents, skills, files and dependencies. Add structure only for a demonstrated need (repeat use, testability, safety, measurable performance or clear maintenance benefit). For routine work, a concise task and focused check suffice. For optimization, measure baseline and result under comparable conditions before claiming improvement.

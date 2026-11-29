@@ -27,7 +27,7 @@ REQUIRED = (
     "prompts/auditing/README.md", "prompts/start-here/README.md",
     "benchmarks/README.md", "benchmarks/TASKS.md", "benchmarks/results.csv",
     "benchmarks/evaluator/check.py", "benchmarks/evaluator/telemetry_checks.py",
-    ".github/workflows/validate.yml", "requirements-dev.txt",
+    ".github/workflows/validate.yml", "pyproject.toml", "uv.lock", "validate.bat",
 )
 REQUIRED += tuple(
     f"{directory}/{name}.md"
