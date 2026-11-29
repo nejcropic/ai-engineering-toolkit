@@ -8,7 +8,7 @@ Measure verified task outcomes per unit of usage, not prompt length alone. This 
 
 Record toolkit commit/archive version, task baseline commit or fixture hashes, client/version, provider/model ID, reasoning effort, subscription or API mode, date, OS, hardware, Python version, permission mode, enabled tools, instruction files, plugins/skills, context window settings and any known caching behavior. Use sanitized test repositories and mock hardware. Never run real physical operations as part of a benchmark.
 
-For existing repositories, select at least three representative tasks with independently specified observable acceptance criteria (e.g. bug fix, feature, refactor or performance). Freeze prompts and evaluator tests before starting. Use the same baseline revision and dependencies for every run. Avoid making the acceptance criteria depend on a specific implementation. The bundled [reference workload](11-benchmarks/README.md) is a quick smoke benchmark; add real project tasks for meaningful conclusions.
+For existing repositories, select at least three representative tasks with independently specified observable acceptance criteria (e.g. bug fix, feature, refactor or performance). Freeze prompts and evaluator tests before starting. Use the same baseline revision and dependencies for every run. Avoid making the acceptance criteria depend on a specific implementation. The bundled [reference workload](11-benchmarks/README.md) includes three small single-file tasks and three cross-module telemetry tasks. These are synthetic workloads; add real project tasks for meaningful conclusions.
 
 ## 2. Choose configurations
 
@@ -25,8 +25,8 @@ Compare within each client/provider first. Do not directly compare subscription 
 
 ## 3. Run controlled trials
 
-1. Pre-register task IDs, configurations, repetitions, time/usage caps, evaluation rules and stopping conditions. Start with 3 repeats per task/configuration; use 5–10 or more for important decisions. Three tasks × four configurations × three repeats = 36 runs. A smaller A/B pilot is fine if labeled as such.
-2. Use independent clean worktrees or copies and fresh conversations for each run. Do not expose previous patches, evaluation code, solutions or results to the agent. Hold model settings, available tools and project state constant except for the experimental variable. In a shared global environment, switch only optional instructions/settings safely; do not change permission policies. Record the effective loaded configuration.
+1. Pre-register task IDs, configurations, repetitions, time/usage caps, evaluation rules and stopping conditions. Start with 3 repeats per task/configuration; use 5–10 or more for important decisions. Three tasks × four configurations × three repeats = 36 runs; all six bundled tasks at the same repetition count require 72 runs. A smaller A/B pilot is fine if labeled as such.
+2. Use independent clean worktrees or copies and fresh conversations for each run. Do not expose previous patches, evaluation code, solutions (including the toolkit maintainer regression tests in `tests/`) or results to the agent. Hold model settings, available tools and project state constant except for the experimental variable. In a shared global environment, switch only optional instructions/settings safely; do not change permission policies. Record the effective loaded configuration.
 3. Randomize configuration order within each task/repetition block using a recorded seed (e.g. Python `random.Random(42).shuffle`). Interleave configurations to reduce date/load/cache bias. Record cache state where available; never claim it was controlled if it wasn't.
 4. Start a timer before submitting the frozen task prompt. Run under the same time and budget rules. Define whether correction rounds are allowed; if so, use the same cap and feedback policy for all conditions. Default reference protocol: one autonomous run, no manual corrections, 15-minute wall-clock cap (adjust before the experiment if needed). Record timeout, refusal, incomplete work and unavailable metrics as such.
 5. Stop usage accounting after the agent's last verification/report (including all workers and retries). Separately record human review/evaluation time if relevant. Capture actual usage from the provider/client, not an estimate produced by the agent. Retain sanitized usage evidence outside agent-visible directories.
@@ -52,6 +52,6 @@ Publish configuration details, task list, repetitions, acceptance rates, usage c
 
 Example decision policy (set before running): retain candidate if acceptance rate is no worse on the tested tasks, no new critical issues appear, and complete measured usage per accepted task decreases by at least 10%. If evidence is sparse or quality drops, keep the simpler baseline and run more trials. This threshold is illustrative, not a guarantee.
 
-For larger workloads, use the same experiment with repository-specific tests and acceptance criteria. The included toy workloads do not establish reliability for hardware, concurrency or production code.
+For larger workloads, use the same experiment with repository-specific tests and acceptance criteria. The included synthetic workloads do not establish reliability for hardware, concurrency or production code.
 
 See also [usage benchmarking guide](05-guides/USAGE_BENCHMARKING.md).
