@@ -11,13 +11,18 @@ Development requires [uv](https://docs.astral.sh/uv/getting-started/installation
 ```sh
 uv sync --group dev
 uv run --no-sync python -B scripts/render_integrations.py --check
+uv run --no-sync python -B scripts/build_plugins.py --check
 uv run --no-sync python -B scripts/validate.py
 uv run --no-sync python -B -m pytest tests -v
 ```
 
-On Windows, run [validate.bat](validate.bat) from the repository root or invoke it by full path from another directory. It syncs `.venv`, runs the validator and runs pytest. Run the adapter drift check separately.
+On Windows, run [validate.bat](validate.bat) from the repository root or invoke it by full path from another directory. It syncs `.venv`, runs the validator and runs pytest. It also runs adapter and plugin drift checks.
 
 Static checks cover required files, local Markdown path targets, agent TOML/YAML and skill structure. Tests exercise evaluator success and rejection paths without calling an AI model. CI uses `uv sync --locked --group dev` to verify the committed lockfile. Update [CHANGELOG.md](CHANGELOG.md) and report any live client results using [COMPATIBILITY.md](COMPATIBILITY.md).
+
+## Plugin maintenance
+
+Edit canonical skills and run `python scripts/build_plugins.py`; commit both marketplace manifests and generated packages. The renderer is deterministic, refuses unexpected generated files instead of deleting them, and never installs anything. Run `--check` and pytest before submitting. No live client acceptance is implied. See [plugin documentation](plugins/README.md).
 
 ## Native adapter maintenance
 

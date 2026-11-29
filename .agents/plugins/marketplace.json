@@ -1,0 +1,32 @@
+{
+  "name": "aet-toolkit",
+  "interface": {
+    "displayName": "AI Engineering Toolkit"
+  },
+  "plugins": [
+    {
+      "name": "aet",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/aet"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "aet-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/aet-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

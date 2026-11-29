@@ -12,6 +12,9 @@ Static validation checks the repository's definition structure; it does not esta
 | Claude Code skills | Same portable definitions | YAML and folder/name matching | Not tested |
 | SolidCraft Assistant | Custom instruction text (4000-character cap), native skills via app tools | Required files, text length | Not tested |
 | SolidCraft external MCP | Native client MCP setup; optional CAD skill | Links and skill frontmatter; MCP connection not tested | Not tested |
+| Claude Code plugin | `.claude-plugin/plugin.json` and repository marketplace; skills only | Generated package consistency; not vendor parser validation | Not tested |
+| Codex plugin | Portable `plugin.json`, `.codex-plugin/plugin.json` compatibility fallback and `.agents/plugins/marketplace.json`; skills only | Generated package consistency; not vendor parser validation | Not tested |
+| Manual component manager | Python 3.11+; explicit destination and opt-in apply | Filesystem regression tests; native discovery not covered | Not tested in client |
 | Benchmark evaluator | Python 3.11+; stdlib only | Regression tests in CI | Not an AI client |
 
 The optional Codex agent files ship example model IDs `gpt-6-luna`, `gpt-6.2-sol` and `gpt-6.2-astra`; Claude examples use `haiku`, `sonnet` and `opus`. Availability and accepted effort values depend on your installed client and account. Replace unsupported values in your installed copies with a model/effort available in your client; do not silently assume fallback. Read-only role instructions are not a security boundary.
@@ -34,6 +37,10 @@ Use this table in a report or contribution:
 | — | — | — | — | — | — | Not run | — |
 
 Official documentation: [Codex instructions](https://developers.openai.com/codex/guides/agents-md), [Codex agents](https://developers.openai.com/codex/subagents), [Codex skills](https://developers.openai.com/codex/skills), [Claude memory](https://code.claude.com/docs/en/memory), [Claude agents](https://code.claude.com/docs/en/sub-agents), [Claude skills](https://code.claude.com/docs/en/skills).
+
+## v0.7 plugin smoke tests
+
+Follow the [native plugin instructions](plugins/README.md). In a disposable project and clean client profile where practical, verify catalog discovery, installation, exact skill invocation, an explicit adaptive profile, read-only audit behavior, advanced bundle opt-in, absence of duplicate manual skills, update and uninstall. Verify global/project instructions and selected agents are independent from plugin installation. Record the actual version, model, discovered components and evidence for each step. Do not infer savings from static manifests. Run [benchmarks](BENCHMARKS.md) separately.
 
 ## v0.5 adapter metadata
 

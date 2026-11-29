@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — release candidate
+
+- Added opt-in native Claude Code and Codex marketplaces and two disjoint plugin bundles generated from canonical skills.
+- Added self-contained adaptive workflow and read-only AI configuration audit skills; existing global rules, agents, domains and SolidCraft support remain opt-in.
+- Added deterministic package rendering, drift detection, regression tests and CI/Windows validation integration.
+- Added a dependency-free manual component manager with dry-run, explicit destinations, ownership hashes, safe updates, backups and uninstall; unmanaged or modified files are refused.
+- Added native install, migration, conflict-audit and smoke-test documentation. No executable plugin hooks, MCP services or automatic model switching. Native client tests and live benchmarking remain open.
+
 ## 0.6.1 — release candidate
 
 - Consolidated development dependencies in `pyproject.toml` and added a uv lockfile. Normal toolkit use remains dependency-free.

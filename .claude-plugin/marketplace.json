@@ -1,0 +1,18 @@
+{
+  "name": "aet-toolkit",
+  "owner": {
+    "name": "nejcropic"
+  },
+  "plugins": [
+    {
+      "name": "aet",
+      "source": "./plugins/claude-code/aet",
+      "description": "Core engineering workflows: onboarding, adaptive task routing, debugging, review, audit and handoff."
+    },
+    {
+      "name": "aet-engineering",
+      "source": "./plugins/claude-code/aet-engineering",
+      "description": "Optional performance, refactoring, hardware diagnostics and mechanical CAD workflows."
+    }
+  ]
+}
