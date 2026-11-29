@@ -1,10 +1,14 @@
 # Quick start
 
-Use this toolkit with Codex or Claude Code. For SolidCraft CAD, use the separate [SolidCraft setup](integrations/solidcraft/README.md) and [CAD startup prompt](prompts/start-here/START_SOLIDCRAFT_PROJECT.md); do not install coding-agent files into the CAD app. No installer, plugins, dependencies or account changes are required. The examples assume a local checkout or extracted ZIP.
+Use this toolkit with Codex or Claude Code. For SolidCraft CAD, use the separate [SolidCraft setup](integrations/solidcraft/README.md) and [CAD startup prompt](prompts/start-here/START_SOLIDCRAFT_PROJECT.md); do not install coding-agent files into the CAD app. Plugins are optional and no runtime dependencies or account changes are required. The examples assume a local checkout or extracted ZIP.
 
 For optional task-level workflow selection, see [profiles](core/profiles/README.md) and the [adaptive task prompt](prompts/start-here/START_ADAPTIVE_TASK.md). Do not load the entire toolkit.
 
-## 1. Install global instructions (once)
+## Recommended: native plugin
+
+Follow the [native plugin quick start](plugins/README.md) for your client. Start with `aet` and use the `aet-project-onboarding` skill in the target project. Add `aet-engineering` only if needed. Global rules, agents and domain templates remain opt-in; avoid installing duplicate manual skills. The rest of this guide is the manual setup path.
+
+## 1. Install global instructions (once, optional)
 
 Choose your client:
 
@@ -56,4 +60,4 @@ Run the [benchmark protocol](BENCHMARKS.md) using a baseline and one candidate w
 - Instructions conflict: resolve duplicates explicitly; retain project safety and behavior requirements. Do not assume identical precedence across clients.
 - Usage increased: remove unnecessary automatic skills/delegation, bound tool output, avoid unrelated scans and compare again.
 
-See [README](README.md) for the full library. Installation remains manual by design.
+See [README](README.md) for the full library. Native plugin installation and the optional [manual component manager](docs/INSTALLATION.md) are available.

@@ -1,5 +1,7 @@
 # Optional agents
 
+Native plugin bundles do not install these agents automatically. Use the [manual component manager](../docs/INSTALLATION.md) or select native definitions manually after checking model and tool access.
+
 Install only roles that solve a repeated problem. Each invocation consumes its own context; do not automatically run every role. Built-in agents may already suffice. Names use `aet-` to reduce collisions.
 
 | Role | Codex example | Claude example | Scope |

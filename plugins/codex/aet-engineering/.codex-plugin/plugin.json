@@ -1,0 +1,6 @@
+{
+  "name": "aet-engineering",
+  "version": "0.7.0",
+  "description": "Optional performance, refactoring, hardware diagnostics and mechanical CAD workflows.",
+  "skills": "./skills/"
+}

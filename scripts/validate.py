@@ -15,7 +15,9 @@ REQUIRED = (
     "COMPATIBILITY.md", "BENCHMARKS.md", "AGENTS.md", "CLAUDE.md",
     "ROADMAP.md", "SECURITY.md", "docs/ARCHITECTURE.md", "docs/MIGRATION_0.5.md",
     "core/instructions/ENGINEERING.md", "integrations/models.json", "integrations/capabilities.json",
-    "scripts/render_integrations.py", "prompts/auditing/AUDIT_CONFLICTS.md",
+    "scripts/render_integrations.py", "scripts/build_plugins.py", "scripts/install.py",
+    "plugins/README.md", "docs/INSTALLATION.md", ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
+    "tests/test_plugins.py", "tests/test_install.py", "prompts/auditing/AUDIT_CONFLICTS.md",
     "integrations/optional/superpowers/README.md", "integrations/optional/ponytail/README.md",
     "integrations/solidcraft/INSTRUCTIONS.md", "integrations/solidcraft/README.md", "integrations/solidcraft/DESIGN_PART.md",
     "integrations/solidcraft/EDIT_DESIGN.md", "integrations/solidcraft/VERIFY_DESIGN.md", "integrations/solidcraft/BENCHMARK.md",
@@ -45,7 +47,7 @@ REQUIRED += tuple(f"benchmarks/fixture/{name}.py" for name in ("conversion", "fi
 REQUIRED += tuple(f"benchmarks/multifile/telemetry/{name}.py" for name in ("__init__", "decoder", "calibration", "pipeline", "export", "units"))
 REQUIRED += ("benchmarks/multifile/test_smoke.py", "scripts/validate.py", "tests/test_evaluator.py", "tests/test_validation.py")
 ROLES = {"architect", "explorer", "implementer", "reviewer", "tester"}
-SKILLS = {"cad-design", "code-review", "debugging", "handoff", "hardware-debugging", "performance", "project-onboarding", "refactoring"}
+SKILLS = {"adaptive-task", "audit", "cad-design", "code-review", "debugging", "handoff", "hardware-debugging", "performance", "project-onboarding", "refactoring"}
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 IGNORED_DIRECTORIES = {".pytest-tmp", ".pytest_cache", ".venv", ".git", "__pycache__"}
 

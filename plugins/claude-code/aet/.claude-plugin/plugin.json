@@ -1,0 +1,10 @@
+{
+  "name": "aet",
+  "version": "0.7.0",
+  "description": "Core engineering workflows: onboarding, adaptive task routing, debugging, review, audit and handoff.",
+  "author": {
+    "name": "nejcropic"
+  },
+  "repository": "https://github.com/nejcropic/ai-engineering-toolkit",
+  "license": "MIT"
+}

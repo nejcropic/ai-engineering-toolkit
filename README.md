@@ -1,4 +1,4 @@
-# AI Engineering Toolkit — v0.6.1 (release candidate)
+# AI Engineering Toolkit — v0.7.0 (release candidate)
 
 **Better engineering. Less context. More value per token.**
 
@@ -9,6 +9,8 @@ A reusable library for Codex and Claude Code, with optional SolidCraft CAD integ
 Optional: [Adaptive workflows and profiles](core/profiles/README.md) · [Offline routing adviser](scripts/ROUTING.md). No runtime model switching.
 
 ## Install once
+
+**Recommended:** install the [native plugin](plugins/README.md) for Claude Code or Codex; add the advanced bundle only when needed. No Python is required for native plugins. Global rules and agents remain separately opt-in. The [manual component manager](docs/INSTALLATION.md) supports dry-run, managed updates and uninstall. For manual global instructions:
 - Codex: merge `integrations/codex/AGENTS.md` into `~/.codex/AGENTS.md` (or the configured Codex home).
 - Claude Code: merge `integrations/claude-code/CLAUDE.md` into `~/.claude/CLAUDE.md`.
 - On Windows, `~` is your user home (typically `%USERPROFILE%`). Create directories as needed. Back up existing files; do not overwrite existing rules blindly.
@@ -44,7 +46,7 @@ See [repository architecture](docs/ARCHITECTURE.md) and [migration from 0.4.x](d
 |---|---|---|
 | `agents/` | Five canonical roles | Copy native definitions from `integrations/`; verify model access |
 | `integrations/` | Client adapters and optional plugin guides | See [integrations](integrations/README.md) |
-| `skills/` | Eight portable on-demand workflows | Copy selected skill directories to the client's skill location |
+| `skills/` | Ten portable on-demand workflows | Install a native bundle or copy selected skill directories |
 | `domains/` | Nine domain rule templates | Supply relevant templates to setup prompts, not wholesale |
 | `prompts/auditing/` | Client-specific read-only audit and approved optimization | Paste matching prompt; no automatic changes |
 | `prompts/start-here/` | Ready-to-use entry points | Fill placeholders and paste |
@@ -54,13 +56,13 @@ Start with global rules and one project setup prompt. Add optional agents and sk
 
 ## Public repository
 
-Keep this toolkit in its own Git repository. Users can clone or download it and install selected files manually. `CONTRIBUTING.md` describes maintenance expectations. The toolkit is released under the [MIT License](LICENSE). Model availability and client discovery vary. See the [compatibility matrix](COMPATIBILITY.md) for static validation scope and the live-test procedure. Native client discovery and model access are not verified. No token-savings guarantees.
+Keep this toolkit in its own Git repository. Users can install native plugins from the repository marketplace, or clone/download it and install selected files manually. `CONTRIBUTING.md` describes maintenance expectations. The toolkit is released under the [MIT License](LICENSE). Model availability and client discovery vary. See the [compatibility matrix](COMPATIBILITY.md) for static validation scope and the live-test procedure. Native client discovery and model access are not verified. No token-savings guarantees.
 
 Additional references (checked November 2026): https://developers.openai.com/codex/subagents ; https://developers.openai.com/codex/skills ; https://code.claude.com/docs/en/skills ; https://code.claude.com/docs/en/settings
 
 ## Benchmarking
 
-[Reproducible protocol](BENCHMARKS.md) and [reference workload](benchmarks/README.md): six fixed tasks (three small and three multi-file), independent Python acceptance evaluator and a CSV results template. No live AI benchmark results yet. Manual installation only; an optional installer is deferred.
+[Reproducible protocol](BENCHMARKS.md) and [reference workload](benchmarks/README.md): six fixed tasks (three small and three multi-file), independent Python acceptance evaluator and a CSV results template. No live AI benchmark results yet. Native plugin distribution and an optional manual component manager are available; live benchmarks remain deferred.
 
 ## Development and validation
 
@@ -69,6 +71,7 @@ Normal toolkit use needs no Python dependencies. For development, install [uv](h
 ```sh
 uv sync --group dev
 uv run --no-sync python -B scripts/render_integrations.py --check
+uv run --no-sync python -B scripts/build_plugins.py --check
 uv run --no-sync python -B scripts/validate.py
 uv run --no-sync python -B -m pytest tests -v
 ```

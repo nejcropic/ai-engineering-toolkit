@@ -1,5 +1,7 @@
 # Client integrations
 
+Prefer [native plugins](../plugins/README.md) for skills. Native adapter files remain canonical generated manual-install examples for global rules and optional agents. See the [manual component manager](../docs/INSTALLATION.md).
+
 - [Codex](codex/README.md)
 - [Claude Code](claude-code/README.md)
 - [SolidCraft](solidcraft/README.md): CAD-specific guidance, not a coding-client adapter.

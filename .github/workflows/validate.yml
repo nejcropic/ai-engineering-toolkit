@@ -28,5 +28,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: uv sync --locked --group dev
       - run: uv run --no-sync python -B scripts/render_integrations.py --check
+      - run: uv run --no-sync python -B scripts/build_plugins.py --check
       - run: uv run --no-sync python -B scripts/validate.py
       - run: uv run --no-sync python -B -m pytest tests -v

@@ -1,0 +1,10 @@
+{
+  "name": "aet-engineering",
+  "version": "0.7.0",
+  "description": "Optional performance, refactoring, hardware diagnostics and mechanical CAD workflows.",
+  "author": {
+    "name": "nejcropic"
+  },
+  "repository": "https://github.com/nejcropic/ai-engineering-toolkit",
+  "license": "MIT"
+}
