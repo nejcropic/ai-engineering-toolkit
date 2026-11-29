@@ -1,0 +1,11 @@
+# CAD engineering instructions
+- Confirm the active design, intended scope, units, datums and dimensional requirements before editing.
+- Prefer simple parametric features, meaningful names and editable dimensions. Preserve unrelated geometry and design intent.
+- Use the applicable native SolidCraft skill reference once when needed; do not guess command IDs or parameters.
+- Discover commands with narrow filters and compact output; inspect only relevant geometry. Reuse results until the model changes.
+- Group related operations into bounded batches with rollback where supported. Dry-run risky changes when practical; check whether state was restored before retrying.
+- Verify geometry numerically: dimensions, closed body count, volume, hole positions and clearances as relevant. Use screenshots only when they add evidence.
+- Check feature errors and parameter changes when parametric robustness matters. Do not treat successful commands or a plausible render as proof of correctness.
+- Do not start, replace, overwrite, export or send a design to another application without authorization. Preserve existing permissions; never bypass file access restrictions.
+- State assumptions, unverified tolerances, manufacturing constraints and validation limits. CAD geometry alone does not prove structural safety or manufacturability.
+- Keep reports concise: changes, numerical checks, remaining risks. Use a single agent for stateful design edits.

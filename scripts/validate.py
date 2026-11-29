@@ -12,33 +12,39 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
     "README.md", "LICENSE", "QUICKSTART.md", "CONTRIBUTING.md", "CHANGELOG.md",
     "COMPATIBILITY.md", "BENCHMARKS.md", "AGENTS.md", "CLAUDE.md",
-    "01-global/AGENTS.md", "01-global/CLAUDE.md", "01-global/PERSONAL_INSTRUCTIONS.md",
-    "02-project-setup/NEW_PROJECT.md", "02-project-setup/EXISTING_PROJECT.md",
-    "02-project-setup/OPTIMIZE_AI_SETUP.md", "02-project-setup/AUDIT_AI_SETUP.md",
-    "03-templates/TASK.md", "03-templates/HANDOFF.md", "03-templates/PLAN.md",
-    "03-templates/PROJECT_CONTEXT.md", "03-templates/PROJECT_INSTRUCTIONS.md",
-    "06-agents/README.md", "07-skills/README.md", "08-engineering-domains/README.md",
-    "09-ai-environment/README.md", "10-start-here/README.md",
-    "11-benchmarks/README.md", "11-benchmarks/TASKS.md", "11-benchmarks/results.csv",
-    "11-benchmarks/evaluator/check.py", "11-benchmarks/evaluator/telemetry_checks.py",
+    "ROADMAP.md", "SECURITY.md", "docs/ARCHITECTURE.md", "docs/MIGRATION_0.5.md",
+    "core/instructions/ENGINEERING.md", "integrations/models.json", "integrations/capabilities.json",
+    "scripts/render_integrations.py", "prompts/auditing/AUDIT_CONFLICTS.md",
+    "integrations/optional/superpowers/README.md", "integrations/optional/ponytail/README.md",
+    "integrations/solidcraft/INSTRUCTIONS.md", "integrations/solidcraft/README.md", "integrations/solidcraft/DESIGN_PART.md",
+    "integrations/solidcraft/EDIT_DESIGN.md", "integrations/solidcraft/VERIFY_DESIGN.md", "integrations/solidcraft/BENCHMARK.md",
+    "integrations/codex/AGENTS.md", "integrations/claude-code/CLAUDE.md", "core/instructions/PERSONAL_INSTRUCTIONS.md",
+    "prompts/project-setup/NEW_PROJECT.md", "prompts/project-setup/EXISTING_PROJECT.md",
+    "prompts/project-setup/OPTIMIZE_AI_SETUP.md", "prompts/project-setup/AUDIT_AI_SETUP.md",
+    "templates/TASK.md", "templates/HANDOFF.md", "templates/PLAN.md",
+    "templates/PROJECT_CONTEXT.md", "templates/PROJECT_INSTRUCTIONS.md",
+    "agents/README.md", "skills/README.md", "domains/README.md",
+    "prompts/auditing/README.md", "prompts/start-here/README.md",
+    "benchmarks/README.md", "benchmarks/TASKS.md", "benchmarks/results.csv",
+    "benchmarks/evaluator/check.py", "benchmarks/evaluator/telemetry_checks.py",
     ".github/workflows/validate.yml", "requirements-dev.txt",
 )
 REQUIRED += tuple(
     f"{directory}/{name}.md"
     for directory, names in {
-        "04-prompts": "ARCHITECTURE CODE_REVIEW DOCUMENTATION FIX_BUG IMPLEMENT_FEATURE PERFORMANCE REFACTOR TECHNICAL_RESEARCH TESTING",
-        "05-guides": "AGENTS_AND_SKILLS CONTEXT_MANAGEMENT MODEL_SELECTION TOKEN_OPTIMIZATION USAGE_BENCHMARKING WORKFLOW",
-        "08-engineering-domains": "CONTROL_SYSTEMS ELECTRONICS EMBEDDED MEASUREMENT PYTHON QT_GUI RUST SIGNAL_PROCESSING",
-        "09-ai-environment": "AUDIT_CLAUDE AUDIT_CODEX OPTIMIZE_CLAUDE OPTIMIZE_CODEX",
-        "10-start-here": "START_EMBEDDED_PROJECT START_ENVIRONMENT_AUDIT START_EXISTING_PROJECT START_MEASUREMENT_CONTROL_PROJECT START_NEW_PROJECT START_OPTIMIZE_PROJECT START_PYTHON_GUI_PROJECT START_TASK",
+        "prompts/development": "ARCHITECTURE CODE_REVIEW DOCUMENTATION FIX_BUG IMPLEMENT_FEATURE PERFORMANCE REFACTOR TECHNICAL_RESEARCH TESTING",
+        "docs/guides": "AGENTS_AND_SKILLS CONTEXT_MANAGEMENT MODEL_SELECTION TOKEN_OPTIMIZATION USAGE_BENCHMARKING WORKFLOW",
+        "domains": "CONTROL_SYSTEMS ELECTRONICS EMBEDDED MEASUREMENT PYTHON QT_GUI RUST SIGNAL_PROCESSING MECHANICAL_CAD",
+        "prompts/auditing": "AUDIT_CLAUDE AUDIT_CODEX OPTIMIZE_CLAUDE OPTIMIZE_CODEX AUDIT_SOLIDCRAFT OPTIMIZE_SOLIDCRAFT",
+        "prompts/start-here": "START_EMBEDDED_PROJECT START_ENVIRONMENT_AUDIT START_EXISTING_PROJECT START_MEASUREMENT_CONTROL_PROJECT START_NEW_PROJECT START_OPTIMIZE_PROJECT START_PYTHON_GUI_PROJECT START_TASK START_SOLIDCRAFT_PROJECT",
     }.items()
     for name in names.split()
 )
-REQUIRED += tuple(f"11-benchmarks/fixture/{name}.py" for name in ("conversion", "filters", "metrics", "test_smoke"))
-REQUIRED += tuple(f"11-benchmarks/multifile/telemetry/{name}.py" for name in ("__init__", "decoder", "calibration", "pipeline", "export", "units"))
-REQUIRED += ("11-benchmarks/multifile/test_smoke.py", "scripts/validate.py", "tests/test_evaluator.py", "tests/test_validation.py")
+REQUIRED += tuple(f"benchmarks/fixture/{name}.py" for name in ("conversion", "filters", "metrics", "test_smoke"))
+REQUIRED += tuple(f"benchmarks/multifile/telemetry/{name}.py" for name in ("__init__", "decoder", "calibration", "pipeline", "export", "units"))
+REQUIRED += ("benchmarks/multifile/test_smoke.py", "scripts/validate.py", "tests/test_evaluator.py", "tests/test_validation.py")
 ROLES = {"architect", "explorer", "implementer", "reviewer", "tester"}
-SKILLS = {"code-review", "debugging", "handoff", "hardware-debugging", "performance", "project-onboarding", "refactoring"}
+SKILLS = {"cad-design", "code-review", "debugging", "handoff", "hardware-debugging", "performance", "project-onboarding", "refactoring"}
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 
 
@@ -110,8 +116,17 @@ def link_errors(path, root):
             yield f"broken or out-of-tree local link: {target}"
 
 
+def solidcraft_instruction_errors(path):
+    if not path.is_file():
+        return []  # Required-file validation reports this separately.
+    text = path.read_text(encoding="utf-8")
+    if not text.strip() or len(text) > 4000:
+        return ["SolidCraft custom instructions must contain 1–4000 characters"]
+    return []
+
+
 def validate(root=ROOT):
-    errors = []
+    errors = solidcraft_instruction_errors(root / "integrations/solidcraft/INSTRUCTIONS.md")
     for item in REQUIRED:
         if not (root / item).is_file():
             errors.append(f"missing required file: {item}")
@@ -119,9 +134,9 @@ def validate(root=ROOT):
         if ".git" in file.relative_to(root).parts:
             continue
         errors.extend(f"{file.relative_to(root)}: {error}" for error in link_errors(file, root))
-    for platform, ext in (("codex", "toml"), ("claude", "md")):
+    for platform, ext in (("codex", "toml"), ("claude-code", "md")):
         seen = set()
-        files = sorted((root / "06-agents" / platform).glob(f"*.{ext}"))
+        files = sorted((root / "integrations" / platform / "agents").glob(f"*.{ext}"))
         for path in files:
             try:
                 data = tomllib.loads(path.read_text(encoding="utf-8")) if platform == "codex" else frontmatter(path)
@@ -138,7 +153,7 @@ def validate(root=ROOT):
         if missing:
             errors.append(f"{platform}: missing agent roles {sorted(missing)}")
     seen = set()
-    for folder in sorted((root / "07-skills").glob("aet-*")):
+    for folder in sorted((root / "skills").glob("aet-*")):
         path = folder / "SKILL.md"
         try:
             definition(frontmatter(path), folder.name, seen)

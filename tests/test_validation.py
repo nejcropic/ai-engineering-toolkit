@@ -3,7 +3,7 @@ import shutil
 import tempfile
 import unittest
 
-from scripts.validate import ROOT, definition, frontmatter, link_errors, validate
+from scripts.validate import ROOT, definition, frontmatter, link_errors, solidcraft_instruction_errors, validate
 
 
 class ValidationTests(unittest.TestCase):
@@ -20,6 +20,14 @@ class ValidationTests(unittest.TestCase):
 
     def test_repository_passes(self):
         self.assertEqual(validate(ROOT), [])
+
+    def test_solidcraft_instruction_limit(self):
+        path = self.file("SOLIDCRAFT.md", "a" * 4000)
+        self.assertEqual(solidcraft_instruction_errors(path), [])
+        path.write_text("a" * 4001, encoding="utf-8")
+        self.assertTrue(solidcraft_instruction_errors(path))
+        path.write_text(" ", encoding="utf-8")
+        self.assertTrue(solidcraft_instruction_errors(path))
 
     def test_missing_required_files(self):
         self.assertIn("missing required file: README.md", validate(self.root))
@@ -53,12 +61,12 @@ class ValidationTests(unittest.TestCase):
             definition(data, "aet-other", set())
 
     def test_invalid_toml_and_yaml_are_detected(self):
-        shutil.copytree(ROOT / "06-agents", self.root / "06-agents")
-        self.file("06-agents/codex/aet-explorer.toml", 'name = [')
-        self.file("06-agents/claude/aet-explorer.md", "---\nname: [\n---\nBody\n")
+        shutil.copytree(ROOT / "integrations", self.root / "integrations")
+        self.file("integrations/codex/agents/aet-explorer.toml", 'name = [')
+        self.file("integrations/claude-code/agents/aet-explorer.md", "---\nname: [\n---\nBody\n")
         errors = validate(self.root)
-        self.assertTrue(any("06-agents" in e and "aet-explorer.toml" in e for e in errors), errors)
-        self.assertTrue(any("06-agents" in e and "aet-explorer.md" in e for e in errors), errors)
+        self.assertTrue(any("integrations" in e and "aet-explorer.toml" in e for e in errors), errors)
+        self.assertTrue(any("integrations" in e and "aet-explorer.md" in e for e in errors), errors)
 
 
 if __name__ == "__main__":

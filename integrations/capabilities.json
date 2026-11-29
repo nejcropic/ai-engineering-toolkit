@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "clients": {
+    "codex": {
+      "instructions": "AGENTS.md",
+      "agents": "native-toml",
+      "skills": "native",
+      "mcp": "native",
+      "live_tested": false
+    },
+    "claude-code": {
+      "instructions": "CLAUDE.md",
+      "agents": "native-markdown",
+      "skills": "native",
+      "mcp": "native",
+      "live_tested": false
+    },
+    "solidcraft": {
+      "instructions": "manual-in-app",
+      "agents": "not-asserted",
+      "skills": "native-cad-reference-or-external-agent",
+      "mcp": "in-app-or-external",
+      "live_tested": false
+    }
+  }
+}

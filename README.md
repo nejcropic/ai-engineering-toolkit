@@ -1,44 +1,52 @@
-# AI Engineering Toolkit — v0.4.0 (release candidate)
+# AI Engineering Toolkit — v0.5.0 (release candidate)
 
 **Better engineering. Less context. More value per token.**
 
-A reusable library for Codex and Claude Code, covering software, embedded systems, controls, measurement and technical research. Keep this toolkit outside normal project context. Use individual prompts only when needed.
+A reusable library for Codex and Claude Code, with optional SolidCraft CAD integration, covering software, embedded systems, controls, measurement, mechanical design and technical research. Keep this toolkit outside normal project context. Use individual prompts only when needed.
 
-**Start here:** [Quick start](QUICKSTART.md) · [Startup prompts](10-start-here/README.md) · [Benchmarks](BENCHMARKS.md) · [Compatibility](COMPATIBILITY.md) · [Changelog](CHANGELOG.md)
+**Start here:** [Quick start](QUICKSTART.md) · [Startup prompts](prompts/start-here/README.md) · [Benchmarks](BENCHMARKS.md) · [Compatibility](COMPATIBILITY.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## Install once
-- Codex: merge `01-global/AGENTS.md` into `~/.codex/AGENTS.md` (or the configured Codex home).
-- Claude Code: merge `01-global/CLAUDE.md` into `~/.claude/CLAUDE.md`.
+- Codex: merge `integrations/codex/AGENTS.md` into `~/.codex/AGENTS.md` (or the configured Codex home).
+- Claude Code: merge `integrations/claude-code/CLAUDE.md` into `~/.claude/CLAUDE.md`.
 - On Windows, `~` is your user home (typically `%USERPROFILE%`). Create directories as needed. Back up existing files; do not overwrite existing rules blindly.
 - The optional personal instructions are for ordinary chat account preferences, not project files.
+
+For CAD modeling, see the [SolidCraft quick start and integration](integrations/solidcraft/README.md). In-app users paste concise CAD instructions instead of installing coding-agent files.
 
 ## Per project
 | Situation | Use |
 |---|---|
-| New repository | [New project](02-project-setup/NEW_PROJECT.md) |
-| Existing repository, little AI setup | [Existing project](02-project-setup/EXISTING_PROJECT.md) |
-| Existing instructions, excessive context or overhead | [Optimize setup](02-project-setup/OPTIMIZE_AI_SETUP.md) |
-| Check setup without edits | [Audit setup](02-project-setup/AUDIT_AI_SETUP.md) |
+| New repository | [New project](prompts/project-setup/NEW_PROJECT.md) |
+| Existing repository, little AI setup | [Existing project](prompts/project-setup/EXISTING_PROJECT.md) |
+| Existing instructions, excessive context or overhead | [Optimize setup](prompts/project-setup/OPTIMIZE_AI_SETUP.md) |
+| Check setup without edits | [Audit setup](prompts/project-setup/AUDIT_AI_SETUP.md) |
 
-Paste the selected prompt in the coding agent with the repository open, or use a ready-to-paste entry point in `10-start-here/`. Specify Codex, Claude Code, or both. Run one setup prompt, not all four. Review the diff. Confirm instruction discovery with the actual installed client. Project instructions should contain project-specific constraints, not copies of global rules. For both tools, prefer one shared canonical file when supported; otherwise use a supported import or scoped adapter, and verify nested discovery. For Claude-only projects use CLAUDE.md; Codex-only use AGENTS.md.
+Paste the selected prompt in the coding agent with the repository open, or use a ready-to-paste entry point in `prompts/start-here/`. Specify Codex, Claude Code, or both. Run one setup prompt, not all four. Review the diff. Confirm instruction discovery with the actual installed client. Project instructions should contain project-specific constraints, not copies of global rules. For both tools, prefer one shared canonical file when supported; otherwise use a supported import or scoped adapter, and verify nested discovery. For Claude-only projects use CLAUDE.md; Codex-only use AGENTS.md.
 
 ## Daily work
-Use a short normal prompt for simple tasks; use `03-templates/TASK.md` or a relevant `04-prompts/` file for complex tasks. Only create plans or handoffs when the task justifies them. Use the guides as references, not mandatory reads for agents.
+Use a short normal prompt for simple tasks; use `templates/TASK.md` or a relevant `prompts/development/` file for complex tasks. Only create plans or handoffs when the task justifies them. Use the guides as references, not mandatory reads for agents.
 
 ## Important
 Instruction files influence behavior, not enforce model routing, permissions or hard budgets. Configure those natively where supported. Do not install plugins or enable unrestricted permissions automatically. Compare actual usage and verified task outcomes before adding more automation.
 
 References: https://developers.openai.com/codex/guides/agents-md ; https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra ; https://code.claude.com/docs/en/memory ; https://code.claude.com/docs/en/costs ; https://code.claude.com/docs/en/sub-agents
 
+## Architecture
+
+See [repository architecture](docs/ARCHITECTURE.md) and [migration from 0.4.x](docs/MIGRATION_0.5.md). Shared instructions and roles live in `core/` and `agents/`; copy-ready client files live in `integrations/`. No installer required.
+
 ## Optional advanced modules
 
 | Directory | Purpose | Installation |
 |---|---|---|
-| `06-agents/` | Five role profiles per client | Copy only selected definitions; verify model access |
-| `07-skills/` | Seven portable on-demand workflows | Copy selected skill directories to the client's skill location |
-| `08-engineering-domains/` | Eight domain rule templates | Supply relevant templates to setup prompts, not wholesale |
-| `09-ai-environment/` | Client-specific read-only audit and approved optimization | Paste matching prompt; no automatic changes |
-| `10-start-here/` | Ready-to-use entry points | Fill placeholders and paste |
+| `agents/` | Five canonical roles | Copy native definitions from `integrations/`; verify model access |
+| `integrations/` | Client adapters and optional plugin guides | See [integrations](integrations/README.md) |
+| `skills/` | Eight portable on-demand workflows | Copy selected skill directories to the client's skill location |
+| `domains/` | Nine domain rule templates | Supply relevant templates to setup prompts, not wholesale |
+| `prompts/auditing/` | Client-specific read-only audit and approved optimization | Paste matching prompt; no automatic changes |
+| `prompts/start-here/` | Ready-to-use entry points | Fill placeholders and paste |
+| `integrations/solidcraft/` | Optional CAD integration and manual benchmark | Follow [SolidCraft setup](integrations/solidcraft/README.md) only if needed |
 
 Start with global rules and one project setup prompt. Add optional agents and skills only for recurring needs; their discovery metadata and execution still have costs. See each directory README for installation, scope and caveats. The toolkit contains no credentials, executable hooks, install scripts or mandatory external services.
 
@@ -50,7 +58,7 @@ Additional references (checked November 2026): https://developers.openai.com/cod
 
 ## Benchmarking
 
-[Reproducible protocol](BENCHMARKS.md) and [reference workload](11-benchmarks/README.md): six fixed tasks (three small and three multi-file), independent Python acceptance evaluator and a CSV results template. No live AI benchmark results yet. Manual installation only; an optional installer is deferred.
+[Reproducible protocol](BENCHMARKS.md) and [reference workload](benchmarks/README.md): six fixed tasks (three small and three multi-file), independent Python acceptance evaluator and a CSV results template. No live AI benchmark results yet. Manual installation only; an optional installer is deferred.
 
 ## Development and validation
 
@@ -58,6 +66,7 @@ Normal use needs no Python dependencies. Maintainers can run offline checks afte
 
 ```sh
 python -m pip install -r requirements-dev.txt
+python -B scripts/render_integrations.py --check
 python -B scripts/validate.py
 python -B -m unittest discover -s tests -v
 ```

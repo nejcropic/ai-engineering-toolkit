@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "roles": {
+    "aet-architect": {
+      "description": "Evaluate a difficult architecture or cross-cutting engineering decision.",
+      "codex": {
+        "model": "gpt-6.2-astra",
+        "model_reasoning_effort": "high"
+      },
+      "claude-code": {
+        "model": "opus",
+        "tools": "Read, Grep, Glob",
+        "effort": "high"
+      }
+    },
+    "aet-explorer": {
+      "description": "Locate relevant definitions, call paths and dependencies for a bounded investigation.",
+      "codex": {
+        "model": "gpt-6-luna",
+        "model_reasoning_effort": "low"
+      },
+      "claude-code": {
+        "model": "haiku",
+        "tools": "Read, Grep, Glob"
+      }
+    },
+    "aet-implementer": {
+      "description": "Implement a bounded, routine change with explicit acceptance criteria.",
+      "codex": {
+        "model": "gpt-6-luna",
+        "model_reasoning_effort": "medium"
+      },
+      "claude-code": {
+        "model": "haiku",
+        "tools": "Read, Grep, Glob, Edit, Write, Bash"
+      }
+    },
+    "aet-reviewer": {
+      "description": "Independently review a bounded diff for material correctness, security and regression risks.",
+      "codex": {
+        "model": "gpt-6.2-sol",
+        "model_reasoning_effort": "medium"
+      },
+      "claude-code": {
+        "model": "sonnet",
+        "tools": "Read, Grep, Glob",
+        "effort": "medium"
+      }
+    },
+    "aet-tester": {
+      "description": "Add or execute focused tests for specified behavior and regressions.",
+      "codex": {
+        "model": "gpt-6-luna",
+        "model_reasoning_effort": "medium"
+      },
+      "claude-code": {
+        "model": "haiku",
+        "tools": "Read, Grep, Glob, Edit, Write, Bash"
+      }
+    }
+  }
+}
