@@ -1,5 +1,7 @@
 # Reproducible AI workflow benchmarking
 
+For CAD workflows, see the optional [SolidCraft manual benchmark](integrations/solidcraft/BENCHMARK.md). It is separate from the Python acceptance evaluator.
+
 ## Objective
 
 Measure verified task outcomes per unit of usage, not prompt length alone. This is a protocol and a small runnable reference workload, not evidence that this toolkit already saves tokens. No live model results are supplied.
@@ -8,7 +10,7 @@ Measure verified task outcomes per unit of usage, not prompt length alone. This 
 
 Record toolkit commit/archive version, task baseline commit or fixture hashes, client/version, provider/model ID, reasoning effort, subscription or API mode, date, OS, hardware, Python version, permission mode, enabled tools, instruction files, plugins/skills, context window settings and any known caching behavior. Use sanitized test repositories and mock hardware. Never run real physical operations as part of a benchmark.
 
-For existing repositories, select at least three representative tasks with independently specified observable acceptance criteria (e.g. bug fix, feature, refactor or performance). Freeze prompts and evaluator tests before starting. Use the same baseline revision and dependencies for every run. Avoid making the acceptance criteria depend on a specific implementation. The bundled [reference workload](11-benchmarks/README.md) includes three small single-file tasks and three cross-module telemetry tasks. These are synthetic workloads; add real project tasks for meaningful conclusions.
+For existing repositories, select at least three representative tasks with independently specified observable acceptance criteria (e.g. bug fix, feature, refactor or performance). Freeze prompts and evaluator tests before starting. Use the same baseline revision and dependencies for every run. Avoid making the acceptance criteria depend on a specific implementation. The bundled [reference workload](benchmarks/README.md) includes three small single-file tasks and three cross-module telemetry tasks. These are synthetic workloads; add real project tasks for meaningful conclusions.
 
 ## 2. Choose configurations
 
@@ -34,7 +36,7 @@ Compare within each client/provider first. Do not directly compare subscription 
 
 ## 4. Metrics and accounting
 
-Use [results.csv](11-benchmarks/results.csv) as one row per attempted run. Blank means unavailable, not zero. Record whether usage covers the complete agent tree. Keep provider-reported counters in their native definitions; some counters overlap (e.g. cached tokens within input, reasoning within output). Normalize only if the provider documents the relationship. The `total_tokens` column is the provider total or a documented non-overlapping sum, never a sum that double-counts categories. `cost` is actual charge in the named currency; quota usage is a separate metric with a named unit. Do not infer token counts from quota percentages or combine overlapping counters. If worker usage is missing, label usage partial; exclude incomplete usage from total-cost comparisons, and report coverage. Record setup tokens/cost separately and optionally amortize over a stated number of tasks.
+Use [results.csv](benchmarks/results.csv) as one row per attempted run. Blank means unavailable, not zero. Record whether usage covers the complete agent tree. Keep provider-reported counters in their native definitions; some counters overlap (e.g. cached tokens within input, reasoning within output). Normalize only if the provider documents the relationship. The `total_tokens` column is the provider total or a documented non-overlapping sum, never a sum that double-counts categories. `cost` is actual charge in the named currency; quota usage is a separate metric with a named unit. Do not infer token counts from quota percentages or combine overlapping counters. If worker usage is missing, label usage partial; exclude incomplete usage from total-cost comparisons, and report coverage. Record setup tokens/cost separately and optionally amortize over a stated number of tasks.
 
 Primary metrics:
 
@@ -54,4 +56,4 @@ Example decision policy (set before running): retain candidate if acceptance rat
 
 For larger workloads, use the same experiment with repository-specific tests and acceptance criteria. The included synthetic workloads do not establish reliability for hardware, concurrency or production code.
 
-See also [usage benchmarking guide](05-guides/USAGE_BENCHMARKING.md).
+See also [usage benchmarking guide](docs/guides/USAGE_BENCHMARKING.md).

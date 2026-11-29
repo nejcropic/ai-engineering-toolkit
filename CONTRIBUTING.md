@@ -7,3 +7,7 @@ Contributions must be compatible with the [MIT License](LICENSE). Only submit ma
 ## Local checks
 
 Use Python 3.11 or newer. Install `requirements-dev.txt` in a separate development environment, then run `python -B scripts/validate.py` and `python -B -m unittest discover -s tests -v`. Static checks cover local Markdown path targets (not external URLs or heading fragments), required files, agent TOML/YAML and skill structure. The tests exercise evaluator success and rejection paths without calling an AI model. CI installs development dependencies only. Update [CHANGELOG.md](CHANGELOG.md) and report any live client results using [COMPATIBILITY.md](COMPATIBILITY.md).
+
+## Native adapter maintenance
+
+Edit `core/instructions/ENGINEERING.md`, `agents/roles/` and `integrations/models.json`, then run `python scripts/render_integrations.py`. Commit generated files and run `python -B scripts/render_integrations.py --check`. Do not edit installed copies through this maintainer script. The capability manifest records documented assumptions, not runtime negotiation.

@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1] / "11-benchmarks"
+ROOT = Path(__file__).resolve().parents[1] / "benchmarks"
 CHECK = ROOT / "evaluator" / "check.py"
 TASKS = ("bug", "feature", "refactor", "telemetry-bug", "telemetry-feature", "telemetry-refactor")
 
